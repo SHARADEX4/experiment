@@ -7,8 +7,8 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(result["status"], "FAILURE_SIGNALS_FOUND")
         self.assertEqual(result["category_counts"]["test_failure"], 1)
 
-    def test_redacts_bearer_secret(self):
-        result = build_snapshot("Authorization: Bearer abc.def.ghi\n")
+    def test_redacts_bearer_secret_on_emitted_evidence(self):
+        result = build_snapshot("HTTP 401 Authorization: Bearer abc.def.ghi\n")
         excerpt = result["evidence"][0]["excerpt"]
         self.assertNotIn("abc.def.ghi", excerpt)
         self.assertIn("[REDACTED]", excerpt)
