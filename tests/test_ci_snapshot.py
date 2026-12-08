@@ -18,6 +18,11 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(result["status"], "NO_FAILURE_SIGNAL_DETECTED")
         self.assertTrue(any("does not establish" in item for item in result["limitations"]))
 
+    def test_untrusted_excerpt_is_fenced_as_code(self):
+        report = to_markdown(build_snapshot("AssertionError: <img src=x onerror=alert(1)>\n", "build.log"))
+        self.assertIn("AssertionError: <img src=x onerror=alert(1)>", report)
+        self.assertIn("```\nAssertionError: <img src=x onerror=alert(1)>\n```", report)
+
     def test_markdown_has_evidence_and_limitations(self):
         report = to_markdown(build_snapshot("Error: connection timed out\n", "build.log"))
         self.assertIn("build.log", report)
