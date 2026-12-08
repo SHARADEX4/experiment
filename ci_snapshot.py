@@ -47,7 +47,7 @@ def build_snapshot(log_text: str, source_name: str = "stdin", max_evidence: int 
             evidence.append({
                 "line": number,
                 "categories": categories,
-                "excerpt": redact(line[:600]),
+                "excerpt": redact(line)[:600],
             })
     return {
         "tool": "ci-reliability-snapshot",
@@ -86,7 +86,10 @@ def to_markdown(snapshot: dict[str, Any]) -> str:
     if snapshot["evidence"]:
         for item in snapshot["evidence"]:
             lines.append(f"- Line {item['line']} — {', '.join(item['categories'])}")
-            lines.append("  " + item["excerpt"])
+            excerpt = item["excerpt"]
+            fence_runs = re.findall(r"`+", excerpt)
+            fence = "`" * max(3, max((len(run) for run in fence_runs), default=0) + 1)
+            lines.extend([fence, excerpt, fence])
     else:
         lines.append("No excerpts to show.")
     lines.extend(["", "## Limitations", ""])
