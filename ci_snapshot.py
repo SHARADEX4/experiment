@@ -17,7 +17,7 @@ SECRET_PATTERNS = (
 )
 
 SIGNALS = (
-    ("test_failure", re.compile(r"(?i)(FAILED\s+tests?|\b[0-9]+\s+failed\b|AssertionError|Traceback \(most recent call last\)|pytest.*error)")),
+    ("test_failure", re.compile(r"(?i)(FAILED\s+tests?|\b[1-9][0-9]*\s+failed\b|AssertionError|Traceback \(most recent call last\)|pytest.*error)")),
     ("dependency", re.compile(r"(?i)(ModuleNotFoundError|ImportError|No module named|command not found|package.*not found)")),
     ("authentication", re.compile(r"(?i)(HTTP\s*40[13]\b|unauthorized|forbidden|permission denied|authentication failed)")),
     ("network", re.compile(r"(?i)(connection refused|connection reset|name or service not known|temporary failure in name resolution|timed? ?out|ETIMEDOUT|ECONNRESET)")),
@@ -38,11 +38,14 @@ def classify(line: str) -> list[str]:
 def build_snapshot(log_text: str, source_name: str = "stdin", max_evidence: int = 12) -> dict[str, Any]:
     lines = log_text.splitlines()
     evidence: list[dict[str, Any]] = []
+    evidence_total = 0
     counts: dict[str, int] = {}
     for number, line in enumerate(lines, start=1):
         categories = classify(line)
         for category in categories:
             counts[category] = counts.get(category, 0) + 1
+        if categories:
+            evidence_total += 1
         if categories and len(evidence) < max_evidence:
             evidence.append({
                 "line": number,
@@ -57,6 +60,9 @@ def build_snapshot(log_text: str, source_name: str = "stdin", max_evidence: int 
         "status": "FAILURE_SIGNALS_FOUND" if counts else "NO_FAILURE_SIGNAL_DETECTED",
         "category_counts": counts,
         "evidence": evidence,
+        "evidence_total": evidence_total,
+        "evidence_emitted": len(evidence),
+        "evidence_truncated": evidence_total > len(evidence),
         "limitations": [
             "Only supplied log text was inspected; this does not verify the workflow's actual status.",
             "No root cause is inferred automatically; evidence requires human review.",
