@@ -33,6 +33,12 @@ class SnapshotTests(unittest.TestCase):
         result = build_snapshot("10 passed, 0 failed\n")
         self.assertEqual(result["status"], "NO_FAILURE_SIGNAL_DETECTED")
 
+    def test_zero_failed_tests_phrases_are_not_failures(self):
+        for summary in ("10 passed, 0 failed tests", "The test report has 0 failed tests overall", "failed tests are listed below"):
+            with self.subTest(summary=summary):
+                result = build_snapshot(summary + "\n")
+                self.assertEqual(result["status"], "NO_FAILURE_SIGNAL_DETECTED")
+
     def test_positive_failed_summary_is_failure(self):
         result = build_snapshot("9 passed, 1 failed\n")
         self.assertEqual(result["status"], "FAILURE_SIGNALS_FOUND")
