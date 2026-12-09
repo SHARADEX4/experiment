@@ -29,5 +29,22 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("Line 1", report)
         self.assertIn("Limitations", report)
 
+    def test_zero_failed_summary_is_not_failure(self):
+        result = build_snapshot("10 passed, 0 failed\\n")
+        self.assertEqual(result["status"], "NO_FAILURE_SIGNAL_DETECTED")
+
+    def test_positive_failed_summary_is_failure(self):
+        result = build_snapshot("9 passed, 1 failed\\n")
+        self.assertEqual(result["status"], "FAILURE_SIGNALS_FOUND")
+
+    def test_evidence_truncation_is_explicit(self):
+        result = build_snapshot("AssertionError\\n" * 13)
+        self.assertEqual(result["evidence_total"], 13)
+        self.assertEqual(result["evidence_emitted"], 12)
+        self.assertTrue(result["evidence_truncated"])
+        report = to_markdown(result)
+        self.assertIn("Matching evidence lines: 12 of 13", report)
+        self.assertIn("Evidence truncated: True", report)
+
 if __name__ == "__main__":
     unittest.main()
