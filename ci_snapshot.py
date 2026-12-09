@@ -17,7 +17,7 @@ SECRET_PATTERNS = (
 )
 
 SIGNALS = (
-    ("test_failure", re.compile(r"(?i)(FAILED\s+tests?|\b[1-9][0-9]*\s+failed\b|AssertionError|Traceback \(most recent call last\)|pytest.*error)")),
+    ("test_failure", re.compile(r"(?-i:\bFAILED\s+tests?)|(?i:\b[1-9][0-9]*\s+failed\b|AssertionError|Traceback \(most recent call last\)|pytest.*error)")),
     ("dependency", re.compile(r"(?i)(ModuleNotFoundError|ImportError|No module named|command not found|package.*not found)")),
     ("authentication", re.compile(r"(?i)(HTTP\s*40[13]\b|unauthorized|forbidden|permission denied|authentication failed)")),
     ("network", re.compile(r"(?i)(connection refused|connection reset|name or service not known|temporary failure in name resolution|timed? ?out|ETIMEDOUT|ECONNRESET)")),
