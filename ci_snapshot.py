@@ -89,6 +89,8 @@ def to_markdown(snapshot: dict[str, Any]) -> str:
     else:
         lines.append("No configured failure patterns were detected in the supplied text.")
     lines.extend(["", "## Evidence excerpts", ""])
+    lines.append("- Matching evidence lines: {} of {}".format(snapshot["evidence_emitted"], snapshot["evidence_total"]))
+    lines.append("- Evidence truncated: {}".format(snapshot["evidence_truncated"]))
     if snapshot["evidence"]:
         for item in snapshot["evidence"]:
             lines.append(f"- Line {item['line']} — {', '.join(item['categories'])}")
