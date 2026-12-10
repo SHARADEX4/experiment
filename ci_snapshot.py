@@ -9,21 +9,22 @@ from pathlib import Path
 from typing import Any
 
 SECRET_PATTERNS = (
-    (re.compile(r"(?i)authorization\s*:\s*bearer\s+\S+"), "Authorization: Bearer [REDACTED]"),
-    (re.compile(r"(?i)(?:api[_-]?key|access[_-]?token|password|client[_-]?secret)\s*[=:]\s*[" + "'" + r"]?[^ \t\"'&,;]+"), "[REDACTED_SECRET_ASSIGNMENT]"),
-    (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"), "[REDACTED_GITHUB_TOKEN]"),
-    (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"), "[REDACTED_GITHUB_TOKEN]"),
-    (re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"), "[REDACTED_API_KEY]"),
+    (re.compile(r"(?i)authorization\\s*:\\s*basic\\s+\\S+"), "Authorization: Basic [REDACTED]"),
+    (re.compile(r"(?i)authorization\\s*:\\s*bearer\\s+\\S+"), "Authorization: Bearer [REDACTED]"),
+    (re.compile(r"(?i)(?:api[_-]?key|access[_-]?token|password|client[_-]?secret)\\s*[=:]\\s*[\"']?[^ \\t\\\"'&,;]+"), "[REDACTED_SECRET_ASSIGNMENT]"),
+    (re.compile(r"\\bgh[pousr]_[A-Za-z0-9]{20,}\\b"), "[REDACTED_GITHUB_TOKEN]"),
+    (re.compile(r"\\bgithub_pat_[A-Za-z0-9_]{20,}\\b"), "[REDACTED_GITHUB_TOKEN]"),
+    (re.compile(r"\\bsk-[A-Za-z0-9_-]{20,}\\b"), "[REDACTED_API_KEY]"),
 )
 
 SIGNALS = (
-    ("test_failure", re.compile(r"(?-i:\bFAILED\s+tests?)|(?i:\b[1-9][0-9]*\s+failed\b|AssertionError|Traceback \(most recent call last\)|pytest.*error)")),
+    ("test_failure", re.compile(r"(?-i:\\bFAILED\\s+tests?)|(?i:\\b[1-9][0-9]*\\s+failed\\b|AssertionError|Traceback \\(most recent call last\\)|pytest.*error)")),
     ("dependency", re.compile(r"(?i)(ModuleNotFoundError|ImportError|No module named|command not found|package.*not found)")),
-    ("authentication", re.compile(r"(?i)(HTTP\s*40[13]\b|unauthorized|forbidden|permission denied|authentication failed)")),
+    ("authentication", re.compile(r"(?i)(HTTP\\s*40[13]\\b|unauthorized|forbidden|permission denied|authentication failed)")),
     ("network", re.compile(r"(?i)(connection refused|connection reset|name or service not known|temporary failure in name resolution|timed? ?out|ETIMEDOUT|ECONNRESET)")),
     ("configuration", re.compile(r"(?i)(missing required (?:environment )?variable|not set in environment|configuration error|invalid configuration|DATABASE_URL.*(missing|unset))")),
     ("build_or_typecheck", re.compile(r"(?i)(SyntaxError|TypeError|tsc.*error|error TS[0-9]+|compilation failed|build failed)")),
-    ("ci_command", re.compile(r"(?i)(##\[error\]|Process completed with exit code [1-9][0-9]*|exit code: [1-9][0-9]*)")),
+    ("ci_command", re.compile(r"(?i)(##\\[error\\]|Process completed with exit code [1-9][0-9]*|exit code: [1-9][0-9]*)")),
 )
 
 def redact(text: str) -> str:
