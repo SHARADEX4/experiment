@@ -50,12 +50,12 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(result["status"], "FAILURE_SIGNALS_FOUND")
 
     def test_timeout_in_pytest_node_name_is_not_network_failure(self):
-        result = build_snapshot("FAILED tests/test_api.py::test_timeout\\n")
+        result = build_snapshot("FAILED tests/test_api.py::test_timeout\n")
         self.assertIn("test_failure", result["category_counts"])
         self.assertNotIn("network", result["category_counts"])
 
     def test_real_timeout_message_is_network_failure(self):
-        result = build_snapshot("Connection timed out while contacting service\\n")
+        result = build_snapshot("Connection timed out while contacting service\n")
         self.assertIn("network", result["category_counts"])
 
     def test_evidence_truncation_is_explicit(self):
