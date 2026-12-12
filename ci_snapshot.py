@@ -27,6 +27,8 @@ SIGNALS = (
     ("ci_command", re.compile(r"(?i)(##\[error\]|Process completed with exit code [1-9][0-9]*|exit code: [1-9][0-9]*)")),
 )
 
+ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
 def redact(text: str) -> str:
     result = text
     for pattern, replacement in SECRET_PATTERNS:
@@ -34,7 +36,8 @@ def redact(text: str) -> str:
     return result
 
 def classify(line: str) -> list[str]:
-    return [name for name, pattern in SIGNALS if pattern.search(line)]
+    normalized = ANSI_ESCAPE_RE.sub("", line)
+    return [name for name, pattern in SIGNALS if pattern.search(normalized)]
 
 def build_snapshot(log_text: str, source_name: str = "stdin", max_evidence: int = 12) -> dict[str, Any]:
     # Redact across physical lines before splitting so wrapped credentials cannot leak.
