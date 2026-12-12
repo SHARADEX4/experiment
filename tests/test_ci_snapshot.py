@@ -68,17 +68,17 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("Evidence truncated: True", report)
 
     def test_timeout_code_inside_pytest_identifier_is_not_network_failure(self):
-        result = build_snapshot("FAILED tests/test_api.py::test_ETIMEDOUT_case\\n")
+        result = build_snapshot("FAILED tests/test_api.py::test_ETIMEDOUT_case\n")
         self.assertIn("test_failure", result["category_counts"])
         self.assertNotIn("network", result["category_counts"])
 
     def test_econnreset_code_inside_identifier_is_not_network_failure(self):
-        result = build_snapshot("diagnostic_name_ECONNRESET_suffix\\n")
+        result = build_snapshot("diagnostic_name_ECONNRESET_suffix\n")
         self.assertNotIn("network", result["category_counts"])
 
     def test_redacts_basic_authorization_split_across_lines(self):
-        result = build_snapshot("HTTP 401 Authorization: Basic\\n dXNlcjpwYXNzd29yZA==\\n")
-        excerpts = "\\n".join(item["excerpt"] for item in result["evidence"])
+        result = build_snapshot("HTTP 401 Authorization: Basic\n dXNlcjpwYXNzd29yZA==\n")
+        excerpts = "\n".join(item["excerpt"] for item in result["evidence"])
         self.assertNotIn("dXNlcjpwYXNzd29yZA==", excerpts)
         self.assertIn("Authorization: Basic [REDACTED]", excerpts)
 
