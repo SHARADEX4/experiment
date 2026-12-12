@@ -21,7 +21,7 @@ SIGNALS = (
     ("test_failure", re.compile(r"(?-i:\bFAILED\s+tests?)|(?i:\b[1-9][0-9]*\s+failed\b|AssertionError|Traceback \(most recent call last\)|pytest.*error)")),
     ("dependency", re.compile(r"(?i)(ModuleNotFoundError|ImportError|No module named|command not found|package.*not found)")),
     ("authentication", re.compile(r"(?i)(HTTP\s*40[13]\b|unauthorized|forbidden|permission denied|authentication failed)")),
-    ("network", re.compile(r"(?i)(connection refused|connection reset|name or service not known|temporary failure in name resolution|(?<![A-Za-z0-9_])timed? ?out(?![A-Za-z0-9_])|ETIMEDOUT|ECONNRESET)")),
+    ("network", re.compile(r"(?i)(connection refused|connection reset|name or service not known|temporary failure in name resolution|(?<![A-Za-z0-9_])timed? ?out(?![A-Za-z0-9_])|(?<![A-Za-z0-9_])ETIMEDOUT(?![A-Za-z0-9_])|(?<![A-Za-z0-9_])ECONNRESET(?![A-Za-z0-9_]))")),
     ("configuration", re.compile(r"(?i)(missing required (?:environment )?variable|not set in environment|configuration error|invalid configuration|DATABASE_URL.*(missing|unset))")),
     ("build_or_typecheck", re.compile(r"(?i)(SyntaxError|TypeError|tsc.*error|error TS[0-9]+|compilation failed|build failed)")),
     ("ci_command", re.compile(r"(?i)(##\[error\]|Process completed with exit code [1-9][0-9]*|exit code: [1-9][0-9]*)")),
