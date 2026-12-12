@@ -82,5 +82,9 @@ class SnapshotTests(unittest.TestCase):
         self.assertNotIn("dXNlcjpwYXNzd29yZA==", excerpts)
         self.assertIn("Authorization: Basic [REDACTED]", excerpts)
 
+    def test_detects_ansi_colored_pytest_failure(self):
+        result = build_snapshot("\\x1b[31mFAILED tests/test_api.py::test_x\\x1b[0m\\n")
+        self.assertIn("test_failure", result["category_counts"])
+
 if __name__ == "__main__":
     unittest.main()
