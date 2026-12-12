@@ -76,5 +76,11 @@ class SnapshotTests(unittest.TestCase):
         result = build_snapshot("diagnostic_name_ECONNRESET_suffix\\n")
         self.assertNotIn("network", result["category_counts"])
 
+    def test_redacts_basic_authorization_split_across_lines(self):
+        result = build_snapshot("HTTP 401 Authorization: Basic\\n dXNlcjpwYXNzd29yZA==\\n")
+        excerpts = "\\n".join(item["excerpt"] for item in result["evidence"])
+        self.assertNotIn("dXNlcjpwYXNzd29yZA==", excerpts)
+        self.assertIn("Authorization: Basic [REDACTED]", excerpts)
+
 if __name__ == "__main__":
     unittest.main()
