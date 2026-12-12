@@ -37,7 +37,7 @@ def classify(line: str) -> list[str]:
     return [name for name, pattern in SIGNALS if pattern.search(line)]
 
 def build_snapshot(log_text: str, source_name: str = "stdin", max_evidence: int = 12) -> dict[str, Any]:
-    lines = log_text.splitlines()
+    # Redact across physical lines before splitting so wrapped credentials cannot leak.\n    safe_log_text = redact(log_text)\n    lines = safe_log_text.splitlines()
     evidence: list[dict[str, Any]] = []
     evidence_total = 0
     counts: dict[str, int] = {}
