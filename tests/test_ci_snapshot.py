@@ -67,5 +67,14 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("Matching evidence lines: 12 of 13", report)
         self.assertIn("Evidence truncated: True", report)
 
+    def test_timeout_code_inside_pytest_identifier_is_not_network_failure(self):
+        result = build_snapshot("FAILED tests/test_api.py::test_ETIMEDOUT_case\\n")
+        self.assertIn("test_failure", result["category_counts"])
+        self.assertNotIn("network", result["category_counts"])
+
+    def test_econnreset_code_inside_identifier_is_not_network_failure(self):
+        result = build_snapshot("diagnostic_name_ECONNRESET_suffix\\n")
+        self.assertNotIn("network", result["category_counts"])
+
 if __name__ == "__main__":
     unittest.main()
