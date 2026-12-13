@@ -58,6 +58,10 @@ class SnapshotTests(unittest.TestCase):
         result = build_snapshot("Connection timed out while contacting service\n")
         self.assertIn("network", result["category_counts"])
 
+    def test_hyphenated_timeout_request_is_network_failure(self):
+        result = build_snapshot("request timed-out: upstream\n")
+        self.assertIn("network", result["category_counts"])
+
     def test_evidence_truncation_is_explicit(self):
         result = build_snapshot("AssertionError\n" * 13)
         self.assertEqual(result["evidence_total"], 13)
