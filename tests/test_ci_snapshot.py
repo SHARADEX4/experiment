@@ -90,5 +90,17 @@ class SnapshotTests(unittest.TestCase):
         result = build_snapshot("\x1b[31mFAILED tests/test_api.py::test_x\x1b[0m\n")
         self.assertIn("test_failure", result["category_counts"])
 
+    def test_negative_max_evidence_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "max_evidence must be non-negative"):
+            build_snapshot("AssertionError\\n", max_evidence=-1)
+
+    def test_zero_max_evidence_disables_excerpts_but_counts_signals(self):
+        result = build_snapshot("AssertionError\\n", max_evidence=0)
+        self.assertEqual(result["evidence"], [])
+        self.assertEqual(result["evidence_total"], 1)
+        self.assertEqual(result["evidence_emitted"], 0)
+        self.assertTrue(result["evidence_truncated"])
+
+
 if __name__ == "__main__":
     unittest.main()
