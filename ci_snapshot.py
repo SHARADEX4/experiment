@@ -40,6 +40,9 @@ def classify(line: str) -> list[str]:
     return [name for name, pattern in SIGNALS if pattern.search(normalized)]
 
 def build_snapshot(log_text: str, source_name: str = "stdin", max_evidence: int = 12) -> dict[str, Any]:
+    """Build a snapshot; max_evidence must be non-negative (zero disables excerpts)."""
+    if max_evidence < 0:
+        raise ValueError("max_evidence must be non-negative")
     # Redact across physical lines before splitting so wrapped credentials cannot leak.
     safe_log_text = redact(log_text)
     lines = safe_log_text.splitlines()
