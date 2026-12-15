@@ -91,7 +91,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertIn("test_failure", result["category_counts"])
 
     def test_negative_max_evidence_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "max_evidence must be non-negative"):
+        with self.assertRaisesRegex(ValueError, "max_evidence must be a non-negative integer"):
             build_snapshot("AssertionError\\n", max_evidence=-1)
 
     def test_zero_max_evidence_disables_excerpts_but_counts_signals(self):
