@@ -101,6 +101,18 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(result["evidence_emitted"], 0)
         self.assertTrue(result["evidence_truncated"])
 
+    def test_positive_float_max_evidence_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "max_evidence must be a non-negative integer"):
+            build_snapshot("AssertionError\\n", max_evidence=1.5)
+
+    def test_bool_max_evidence_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "max_evidence must be a non-negative integer"):
+            build_snapshot("AssertionError\\n", max_evidence=True)
+
+    def test_string_max_evidence_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "max_evidence must be a non-negative integer"):
+            build_snapshot("AssertionError\\n", max_evidence="2")
+
 
 if __name__ == "__main__":
     unittest.main()
