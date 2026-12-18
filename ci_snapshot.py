@@ -9,9 +9,9 @@ from pathlib import Path
 from typing import Any
 
 SECRET_PATTERNS = (
-    (re.compile(r"(?i)authorization\s*:\s*basic\s+\S+"), "Authorization: Basic [REDACTED]"),
+    (re.compile(r"(?im)(authorization\s*:\s*basic\s+)[A-Za-z0-9+/=]+(?:\r?\n[ \t]+[A-Za-z0-9+/=]+)*"), "Authorization: Basic [REDACTED]"),
     (re.compile(r"(?i)authorization\s*:\s*bearer\s+\S+"), "Authorization: Bearer [REDACTED]"),
-    (re.compile(r"(?i)(?:api[_-]?key|access[_-]?token|password|client[_-]?secret)\s*[=:]\s*[" + "'" + r"]?[^ \t\"'&,;]+"), "[REDACTED_SECRET_ASSIGNMENT]"),
+    (re.compile(r"(?i)(?:api[_-]?key|access[_-]?token|password|client[_-]?secret)\s*[=:]\s*[\"']?[^ \t\"'&,;]+"), "[REDACTED_SECRET_ASSIGNMENT]"),
     (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"), "[REDACTED_GITHUB_TOKEN]"),
     (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"), "[REDACTED_GITHUB_TOKEN]"),
     (re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b"), "[REDACTED_API_KEY]"),
