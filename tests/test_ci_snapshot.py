@@ -1,5 +1,5 @@
 import unittest
-from ci_snapshot import build_snapshot, to_markdown
+from ci_snapshot import build_snapshot, redact, to_markdown
 
 class SnapshotTests(unittest.TestCase):
     def test_detects_test_failure(self):
@@ -18,6 +18,13 @@ class SnapshotTests(unittest.TestCase):
         excerpt = result["evidence"][0]["excerpt"]
         self.assertNotIn("dXNlcjpwYXNzd29yZA==", excerpt)
         self.assertIn("Authorization: Basic [REDACTED]", excerpt)
+
+    def test_redacts_wrapped_basic_credential_continuation(self):
+        wrapped = "Authorization: Basic dXNlcjpwYXNz\n d29yZA==\n"
+        safe = redact(wrapped)
+        self.assertNotIn("dXNlcjpwYXNz", safe)
+        self.assertNotIn("d29yZA==", safe)
+        self.assertIn("Authorization: Basic [REDACTED]", safe)
 
     def test_no_signal_is_not_success(self):
         result = build_snapshot("All tasks completed.\n")
